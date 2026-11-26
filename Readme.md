@@ -1,24 +1,33 @@
-# Ps14 Image
-Erweitert das Standard TYPO3 Image Modul um neue Ansichten und Funktionen.
+# Ps14 Textmedia
 
-## Todos
-- [x] Implementierung Standardansicht
-  - [x] Erweiterung Templatepfade
-  - [x] Auswertung der Dimensionen aus dem Backend im Frontend
-  - [x] Auswertung Cropvarianten im Frontend
-  - [x] Hinzufügen der Ausrichtung (links, zentriert, rechts)
-- [x] Neues Feld (in Foundation) für die Priorität (CLS Optimierung) hinzufügen
-  - [x] Neues Feld im TCA hinzufügen (auto, high, low)
-  - [x] Auswertung im Frontend über ViewHelper
-  - [x] Counter über aktuellen Modulindex implementieren (Auslagerung in Service Singleton)
-- [x] Neues Feld Ratio hinzufügen
-  - [x] Feld im TCA hinzufügen (1:1, 4:3, 16:9, original)
-  - [x] Übersetzung der Werte
-  - [x] Auswertung im Frontend
-- [x] Neues Feld für Ausblenden der Copyright und Description hinzufügen
-- [x] Felder für Rows und Columns hinzufügen (TYPO3 Standard)
-  - [x] Backend Optimierung
-  - [x] Frontend-Ausarbeitung mit 2 und 3 Spalten
-  - [ ] Testen mit mehreren Bildern
-  - [ ] Maximale Columns auf 3 begrenzen
-- [ ] Neue Ansicht "Kachelansicht" implementieren
+Erweitert die Core-Elemente „Bilder“, „Text & Bild“ und „Text & Media“
+um eigene Templates für TYPO3 v14.
+
+## Inhaltselemente
+
+| CType | Inhalt | Optionen |
+|---|---|---|
+| `image` | Ein oder mehrere Bilder als Galerie (`media-group`) | Spalten (`imagecols`, max. 4), Ausrichtung |
+| `textpic` | Text mit einem oder mehreren Bildern (Galerie) | Position über, unter oder neben dem Text (`imageorient`) |
+| `textmedia` | Text mit genau einem Video (`assets`) und optionalem Vorschaubild (`image`) | Video über oder unter dem Text; je Video Autoplay, Steuerelemente (`tx_textmedia_controls`), Endlosschleife (`tx_textmedia_loop`) |
+
+Die Bilder rendert das Partial `Media/Main` aus ps14_foundation, das Video
+`Media/Rendering/Video`. `textpic` nutzt den `TextImageProcessor` aus
+ps14_foundation (Galerie und FlexForm).
+
+## Installation
+
+1. `composer require ps14/ps14_textmedia`
+2. TypoScript im Sitepackage einbinden:
+   `@import 'EXT:ps14_textmedia/Configuration/TypoScript/setup.typoscript'`
+   in `ps14_site/Configuration/TypoScript/Extensions/Ps14Textmedia.setup.typoscript`
+3. Schema aktualisieren (`typo3 extension:setup`).
+4. Styles für die BEM-Blöcke `textmedia` und `media-group` im Sitepackage.
+
+## Anpassungen
+
+- Templates und Partials liegen auf Key `50` und lassen sich im
+  Sitepackage überschreiben (Key `120`, gleiche relative Pfade).
+- Bildgrößen des Vorschaubilds: `tt_content.textmedia.settings.images.preview`.
+- Ein Projekt kann ein Element bei seinem bisherigen Template lassen, z. B.
+  `tt_content.textpic.templateName = TextImage` nach dem Import.

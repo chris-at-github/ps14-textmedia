@@ -1,22 +1,17 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <xliff version="1.0">
-	<file source-language="en" datatype="plaintext" original="messages" date="2024-03-25T23:00:00Z" product-name="ps14_images" target-language="de">
-		<header/>
-		<body>
-			<trans-unit id="title">
-				<target>Ps14 Images</target>
-			</trans-unit>
-			<trans-unit id="description">
-				<target>Mehrere Bilder in verschiedenen Darstellungen</target>
-			</trans-unit>
-
-			<trans-unit id="elements.record-type.default">
-				<target>Default</target>
-			</trans-unit>
-
-			<trans-unit id="content.variant.gallery">
-				<target>Gallery</target>
-			</trans-unit>
-		</body>
-	</file>
+  <file source-language="en" datatype="plaintext" original="messages" date="2026-11-25T00:00:00Z" product-name="ps14_textmedia" target-language="de">
+    <header/>
+    <body>
+      <trans-unit id="sys_file_reference.controls">
+        <target>Steuerelemente anzeigen</target>
+      </trans-unit>
+      <trans-unit id="sys_file_reference.loop">
+        <target>Endlosschleife</target>
+      </trans-unit>
+      <trans-unit id="tt_content.textmedia.image">
+        <target>Vorschaubild</target>
+      </trans-unit>
+    </body>
+  </file>
 </xliff>

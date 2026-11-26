@@ -1,0 +1,21 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+    <f:section name="Main">
+        <f:if condition="{gallery.rows}">
+            <div class="media-group media-group--columns-{gallery.count.columns} media-group--horizontal-{gallery.position.horizontal}">
+                <f:for each="{gallery.rows}" as="row">
+                    <f:for each="{row.columns}" as="column">
+                        <f:if condition="{column.media}">
+                            <div class="media-group__item">
+                                <f:render partial="Media/Main" section="Main" arguments="{
+                                    file: column.media,
+                                    data: data,
+                                    settings: {maxWidth: column.dimensions.width, maxHeight: column.dimensions.height}
+                                }" />
+                            </div>
+                        </f:if>
+                    </f:for>
+                </f:for>
+            </div>
+        </f:if>
+    </f:section>
+</html>
