@@ -1,0 +1,5 @@
+name: ps14/textmedia
+label: 'Ps14 Textmedia'
+# Loads after ps14_foundation (ps14 packages build on it), before ps14_site
+dependencies:
+  - foundation/settings

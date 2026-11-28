@@ -18,9 +18,9 @@ ps14_foundation (Galerie und FlexForm).
 ## Installation
 
 1. `composer require ps14/ps14_textmedia`
-2. TypoScript im Sitepackage einbinden:
-   `@import 'EXT:ps14_textmedia/Configuration/TypoScript/setup.typoscript'`
-   in `ps14_site/Configuration/TypoScript/Extensions/Ps14Textmedia.setup.typoscript`
+2. Site Set `ps14/textmedia` in `packages/ps14_site/Configuration/Sets/Site/config.yaml`
+   unter `dependencies` eintragen (hängt von `foundation/settings` ab, lädt
+   danach: Foundation > ps14-Pakete > Sitepackage).
 3. Schema aktualisieren (`typo3 extension:setup`).
 4. Styles für die BEM-Blöcke `textmedia` und `media-group` im Sitepackage.
 
